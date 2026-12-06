@@ -10,7 +10,8 @@ Contributor and agent guidance for this Cursor demo. Product intent is in `READM
 - Write long policy docs when a check will do
 - Put rule-specific policy in `engine.ts` or `run-gate.ts` (hooks.json only gets the shared `shellMatcher`)
 - Treat this repo as a replacement for Snyk, Socket, or similar dependency scanners
-- Point the Cursor hook at TypeScript sources — always run the compiled `dist/run-gate.js`
+- Point the Cursor hook at TypeScript sources — hooks.json runs `.cursor/hooks/run-gate.mjs`, which delegates to compiled `dist/run-gate.js`
+- Expand the bootstrap allowlist in `.cursor/hooks/bootstrap-policy.mjs` (prefer env `install` that builds `dist/` instead)
 
 ## Quirks
 
@@ -19,7 +20,8 @@ Contributor and agent guidance for this Cursor demo. Product intent is in `READM
 - **Zero runtime deps.** Tests use `node:test` + `node:assert/strict` on `src/`. Dev-only: Biome, TypeScript.
 - **Shared types live in `src/types.ts`.** Rules import types only; they do not import each other.
 - **Hook stays generic.** `src/run-gate.ts` → `dist/run-gate.js` never names a rule.
-- **`npm run build` (also via `prepare`)** before the Cursor hook can run.
+- **Committed bootstrap entry.** `.cursor/hooks/run-gate.mjs` is always present; it denies by default until `dist/` exists, then delegates. See `.cursor/hooks/AGENTS.md`.
+- **`npm run build` (also via `prepare`)** so the real gate is available; cloud env `install` should build `dist/` for your agents.
 - **Style is enforced by Biome.** Prefer `npm run lint:fix` over hand-formatting; do not bypass `npm run lint`.
 
 ## Progressive disclosure
