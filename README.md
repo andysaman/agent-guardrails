@@ -14,10 +14,11 @@ This is not a dependency scanner. For supply-chain policy, use something like Sn
 | `src/rules/<id>.ts` | One file = one guardrail (`matchTokens`, `applies`, `classify`) |
 | `src/registry.ts` | Enabled rules + `shellMatcher()` for Cursor |
 | `src/engine.ts` | Cheap `applies` gates; stop on deny; keep scanning after ask |
-| `src/run-gate.ts` → `dist/run-gate.js` | Thin Cursor hook entry (compiled plain JS) |
+| `src/run-gate.ts` → `dist/run-gate.js` | Thin gate implementation (compiled plain JS) |
+| `.cursor/hooks/run-gate.mjs` | Committed Cursor entry; bootstraps until `dist/` exists, then delegates |
 | `*.examples.ts` | Demo fixtures only — not loaded by the hook |
 
-Author in TypeScript; `npm run build` emits a **lean** `dist/` (hook runtime only—no tests, demos, or examples). The Cursor hook runs `node dist/run-gate.js`.
+Author in TypeScript; `npm run build` emits a **lean** `dist/` (hook runtime only—no tests, demos, or examples). The Cursor hook runs `node .cursor/hooks/run-gate.mjs` (fail closed; tiny npm-only allowlist before `dist/` is built).
 
 ## Enabled rules
 
@@ -40,7 +41,7 @@ Install docs still recommend `curl … | sh`. An agent that follows them runs un
 | **deny** | `curl`/`wget` piped to `sh`/`bash`, or `bash <(curl …)`-style process substitution |
 | **allow** | ordinary downloads or local scripts |
 
-If the Cursor hook crashes, the shell command is blocked (fail closed).
+If the Cursor hook crashes, the shell command is blocked (fail closed). Before `dist/` exists, only `npm install` / `npm ci` / `npm run build` / `npm run prepare` are allowed through the bootstrap entry—nothing else.
 
 ## Quick start
 
