@@ -59,23 +59,7 @@ Open this folder in Cursor as a workspace root (or add it as one in a multi-root
 
 ## How to contribute policies
 
-Keep guidance short. Prefer a check over a paragraph. Add or remove policies in `src/rules/` and `src/registry.ts` only—do not put rule-specific logic in the engine or hook. Contributor conventions live in `AGENTS.md`.
-
-## Roadmap
-
-Demo / product polish:
-
-1. **Reuse in another project** — show how to wire the same hook engine into a second repo so protection lives with the project that needs it.
-2. **Session onboard** — on chat start, confirm the engine is loaded and inject a one-line status.
-3. **Bounded tasks** — name a few checks (`test`) and treat exit 0 as done.
-
-Toward a stronger security control (still shell-hook scoped; not a supply-chain scanner):
-
-4. **Adversarial fixture suite** — freeze known bypass shapes (`zsh`/`dash`, download-then-run, odd wrappers) as regression tests; each new rule ships with allow/deny/ask cases that try to sneak past it.
-5. **Argv-aware matching** — split simple pipelines/chains into command words before classify, so path shells, `sudo` flags, and quoted refs stop depending on one mega-regex.
-6. **Decision audit log** — append allow/deny/ask + rule id + command hash locally so reviews can prove the gate ran.
-7. **Project policy overlay** — let a consuming repo enable/disable rules and protected refs without forking the engine (config next to the hook, registry stays the compile-time default).
-8. **Hook coverage map** — document which agent actions this gate sees vs misses (shell only today), and add the next Cursor hook surface only when it closes a real gap.
+Keep guidance short. Prefer a check over a paragraph. Add or remove policies in `src/rules/` and `src/registry.ts` only—do not put rule-specific logic in the engine or hook. Contributor conventions live in `AGENTS.md`. Open work and shipped history live in [`TRACKING.md`](./TRACKING.md) (not here). Use the GitHub issue template for scoped gate/rule changes.
 
 No separate architecture doc. The code and `AGENTS.md` are the design.
 
