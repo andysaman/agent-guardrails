@@ -1,7 +1,5 @@
 name: Guardrail work
 description: Gate, rule, fixtures, or host wiring.
-title: ""
-labels: []
 body:
   - type: textarea
     id: ask
@@ -22,6 +20,8 @@ body:
     id: done_when
     attributes:
       label: Done when
-      placeholder: "- [ ] …\n- [ ] npm test passes"
+      placeholder: |
+        - [ ] …
+        - [ ] npm test passes
     validations:
       required: true
