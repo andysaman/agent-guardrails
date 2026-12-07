@@ -18,7 +18,7 @@ Contributor and agent guidance for this Cursor demo. Product intent is in `READM
 
 - **Read** `TRACKING.md` when choosing or finishing work; link tracker IDs in issues/PRs.
 - **Finish an item** in the same PR as the code: move the **Open** row to **Shipped** (UTC date is fine, short name, issue + PR links). Prefer stable IDs over renumbering the whole table.
-- **Start tracker-shaped work** with the GitHub issue template (`.github/ISSUE_TEMPLATE/guardrail-work.yml`): fill deny/ask/allow examples and acceptance checkboxes; set **Tracker ID**; add or adjust the **Open** row here when scope is accepted.
+- **Start tracker-shaped work** with the short GitHub issue form (Ask / Tracker / Done when); add or adjust the **Open** row in `TRACKING.md` when scope is accepted.
 - **Non-roadmap fixes** skip `TRACKING.md` unless they complete or replace a listed item.
 - When an issue’s Tracker ID is not `none`, the finishing PR must update `TRACKING.md`. Touch `README.md` only if product intent, quick start, or documented enabled-rule behavior changes.
 

@@ -1,89 +1,27 @@
-name: Guardrail / engine work
-description: Scoped change to the gate, a rule, fixtures, or host wiring — with clear accept/deny/ask outcomes.
+name: Guardrail work
+description: Gate, rule, fixtures, or host wiring.
 title: ""
 labels: []
 body:
-  - type: markdown
-    attributes:
-      value: |
-        Prefer a check over a long policy write-up. Read open IDs in `TRACKING.md` at the repo root. Keep `ask` only for intentional human judgment.
   - type: textarea
-    id: summary
+    id: ask
     attributes:
-      label: Summary
-      description: What should change, in one short paragraph.
-      placeholder: Deny X; keep ask for Y; allow ordinary Z.
+      label: Ask
+      placeholder: Deny invalid hook JSON; keep ask for unclear force-push.
     validations:
       required: true
   - type: input
-    id: tracker_id
+    id: tracker
     attributes:
-      label: Tracker ID
-      description: Open ID from TRACKING.md (for example 4), or new (add an Open row), or none (not tracker-shaped).
+      label: Tracker
+      description: TRACKING.md id, new, or none
       placeholder: "4"
     validations:
       required: true
   - type: textarea
-    id: context
+    id: done_when
     attributes:
-      label: Context
-      description: Current behavior, file pointers, and why this matters.
-      placeholder: decideFromHookInput currently returns ask for …
+      label: Done when
+      placeholder: "- [ ] …\n- [ ] npm test passes"
     validations:
       required: true
-  - type: textarea
-    id: scope
-    attributes:
-      label: In scope / out of scope
-      description: Explicit boundaries so agents do not guess.
-      value: |
-        **In scope**
-        -
-
-        **Out of scope**
-        -
-    validations:
-      required: true
-  - type: checkboxes
-    id: acceptance
-    attributes:
-      label: Acceptance criteria
-      description: Every box must be testable. Add or remove rows as needed.
-      options:
-        - label: Named **deny** cases are denied (list them in the PR or below)
-          required: true
-        - label: Named **ask** cases still ask (intentional judgment only)
-          required: false
-        - label: Named **allow** cases still allow
-          required: true
-        - label: `npm test` passes (build, unit tests, Biome, typecheck)
-          required: true
-        - label: TRACKING.md updated in the same PR (Open → Shipped, or new Open row)
-          required: false
-  - type: textarea
-    id: deny_ask_allow
-    attributes:
-      label: Deny / ask / allow examples
-      description: Concrete commands or inputs. One per line is fine.
-      value: |
-        **Deny**
-        -
-
-        **Ask** (only if intentional judgment)
-        -
-
-        **Allow**
-        -
-    validations:
-      required: true
-  - type: checkboxes
-    id: docs
-    attributes:
-      label: Docs expected in the finishing PR
-      options:
-        - label: Update TRACKING.md (required when Tracker ID is not `none`)
-          required: false
-        - label: Touch README only if product intent / quick start / enabled-rules behavior changes
-          required: false
-        - label: Do not paste status tables into AGENTS.md
-          required: false

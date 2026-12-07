@@ -37,5 +37,5 @@ Still shell-hook scoped; not a supply-chain scanner.
 ## How to update
 
 1. **Finish an open item** — implement + tests in the PR; move the row from **Open** to **Shipped** (date, short name, issue/PR links); renumber only if you must (stable IDs are preferred).
-2. **Start new tracker-shaped work** — open a GitHub issue from the issue template; set **Tracker ID** to an existing open ID or `new`; add or adjust the **Open** row here in the same PR when the scope is accepted.
+2. **Start new tracker-shaped work** — open a GitHub issue from the short form (Ask / Tracker / Done when); use an existing open ID, `new`, or `none`; add or adjust the **Open** row here when scope is accepted.
 3. **Non-roadmap fixes** — skip this file unless the change completes or replaces a listed item.
