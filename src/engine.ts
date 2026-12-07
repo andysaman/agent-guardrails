@@ -15,7 +15,7 @@ export function decideCommand(
 ): ShellDecision {
   const trimmed = command.trim();
   if (!trimmed) {
-    return ask("The gate did not receive a command.");
+    return deny("The gate did not receive a command.");
   }
 
   let pendingAsk: Extract<CommandClass, { kind: "ask" }> | undefined;
@@ -37,7 +37,7 @@ export function decideFromHookInput(
 ): ShellDecision {
   const parsed = parseHookInput(stdin);
   if (!parsed) {
-    return ask("The gate received invalid JSON and did not allow the command.");
+    return deny("The gate received invalid JSON and did not allow the command.");
   }
 
   return decideCommand(parsed.command, activeRules);
@@ -67,9 +67,9 @@ function parseHookInput(stdin: string): { command: string } | undefined {
   }
 }
 
-function ask(reason: string): ShellDecision {
+function deny(reason: string): ShellDecision {
   return {
-    permission: "ask",
+    permission: "deny",
     user_message: reason,
     agent_message: reason,
   };
