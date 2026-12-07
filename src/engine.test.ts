@@ -79,12 +79,31 @@ test("decideCommand skips rules when applies is false", () => {
   assert.equal(classified, 0);
 });
 
-test("decideFromHookInput asks on invalid JSON", () => {
+test("decideFromHookInput denies on invalid JSON", () => {
   // Arrange / Act
   const result = decideFromHookInput("not-json", []);
 
   // Assert
-  assert.equal(result.permission, "ask");
+  assert.deepEqual(result, {
+    permission: "deny",
+    user_message: "The gate received invalid JSON and did not allow the command.",
+    agent_message: "The gate received invalid JSON and did not allow the command.",
+  });
+});
+
+test("decideFromHookInput denies on missing or empty command", () => {
+  // Arrange / Act / Assert
+  assert.deepEqual(decideFromHookInput(JSON.stringify({}), []), {
+    permission: "deny",
+    user_message: "The gate did not receive a command.",
+    agent_message: "The gate did not receive a command.",
+  });
+  assert.deepEqual(decideFromHookInput(JSON.stringify({ command: "   " }), []), {
+    permission: "deny",
+    user_message: "The gate did not receive a command.",
+    agent_message: "The gate did not receive a command.",
+  });
+  assert.equal(decideCommand("").permission, "deny");
 });
 
 test("decideFromHookInput allows when no rules match", () => {

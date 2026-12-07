@@ -1,0 +1,27 @@
+name: Guardrail work
+description: Gate, rule, fixtures, or host wiring.
+title: ""
+labels: []
+body:
+  - type: textarea
+    id: ask
+    attributes:
+      label: Ask
+      placeholder: Deny invalid hook JSON; keep ask for unclear force-push.
+    validations:
+      required: true
+  - type: input
+    id: tracker
+    attributes:
+      label: Tracker
+      description: TRACKING.md id, new, or none
+      placeholder: "4"
+    validations:
+      required: true
+  - type: textarea
+    id: done_when
+    attributes:
+      label: Done when
+      placeholder: "- [ ] …\n- [ ] npm test passes"
+    validations:
+      required: true
